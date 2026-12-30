@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: personal-finance-tracker
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
