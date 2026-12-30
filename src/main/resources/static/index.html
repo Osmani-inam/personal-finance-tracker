@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Personal Finance Tracker</title>
+<meta name="description" content="Track income and expenses with category charts and monthly trends." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">💰 <span>Finance Tracker</span></div>
+  <button id="themeBtn" class="theme-btn" onclick="toggleTheme()" title="Dark / light mode">🌙</button>
+</header>
+
+<section class="hero">
+  <h1>Know where your money goes</h1>
+  <p>Track income and expenses, see category charts and your monthly trend.</p>
+</section>
+
+<main class="container">
+
+  <section class="stats">
+    <div class="stat income"><div class="label">Total Income</div><div class="value" id="totalIncome">₹0</div><div class="sub" id="monthIncome"></div></div>
+    <div class="stat expense"><div class="label">Total Expense</div><div class="value" id="totalExpense">₹0</div><div class="sub" id="monthExpense"></div></div>
+    <div class="stat balance"><div class="label">Balance</div><div class="value" id="balance">₹0</div><div class="sub" id="savingsRate"></div></div>
+    <div class="stat top"><div class="label">Top Spending</div><div class="value small" id="topCategory">—</div><div class="sub">biggest expense category</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2 id="formTitle">Add Transaction</h2>
+      <div id="errorBox"></div>
+      <form id="txnForm">
+        <div class="type-toggle">
+          <button type="button" id="btnExpense" class="toggle active-expense" onclick="setType('EXPENSE')">Expense</button>
+          <button type="button" id="btnIncome" class="toggle" onclick="setType('INCOME')">Income</button>
+        </div>
+        <label>Title<input type="text" id="title" required placeholder="e.g. Groceries" /></label>
+        <label>Amount (₹)<input type="number" id="amount" step="0.01" min="0.01" required placeholder="0.00" /></label>
+        <label>Category
+          <select id="category" required>
+            <option>Food</option><option>Rent</option><option>Travel</option><option>Shopping</option>
+            <option>Bills</option><option>Health</option><option>Education</option><option>Salary</option>
+            <option>Freelance</option><option>Other</option>
+          </select>
+        </label>
+        <label>Date<input type="date" id="date" required /></label>
+        <label>Notes (optional)<input type="text" id="notes" placeholder="Optional note" /></label>
+        <button type="submit" class="primary" id="submitBtn">Add Transaction</button>
+        <button type="button" class="ghost" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">Cancel edit</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Expenses by Category</h2>
+      <canvas id="categoryChart" height="230"></canvas>
+    </div>
+
+    <div class="card full">
+      <h2>Income vs Expense — Last 6 Months</h2>
+      <canvas id="trendChart" height="160"></canvas>
+    </div>
+
+    <div class="card full">
+      <div class="list-head">
+        <h2>Transactions</h2>
+        <div class="filters">
+          <input type="search" id="searchBox" placeholder="Search title, category, note..." oninput="loadTransactions()" />
+          <select id="typeFilter" onchange="loadTransactions()">
+            <option value="">All types</option><option value="INCOME">Income</option><option value="EXPENSE">Expense</option>
+          </select>
+          <input type="month" id="monthFilter" onchange="loadTransactions()" />
+          <button class="ghost" onclick="clearFilters()">Clear</button>
+        </div>
+      </div>
+      <div id="txnList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Personal Finance Tracker. All rights reserved.</footer>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
